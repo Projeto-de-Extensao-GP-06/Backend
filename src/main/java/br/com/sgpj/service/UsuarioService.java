@@ -1,5 +1,6 @@
 package br.com.sgpj.service;
 
+import br.com.sgpj.config.cache.CacheNames;
 import br.com.sgpj.dto.request.DefinirNovaSenhaRequest;
 import br.com.sgpj.dto.request.UsuarioAlterarSenhaRequest;
 import br.com.sgpj.dto.request.UsuarioAtualizacaoRequest;
@@ -26,6 +27,8 @@ import br.com.sgpj.service.useCases.usuario.ReativarUsuario;
 import br.com.sgpj.service.useCases.usuario.UpdateUsuario;
 import br.com.sgpj.service.useCases.usuario.ValidarOtp;
 
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -82,6 +85,7 @@ public class UsuarioService {
   // CREATE
   // =========================
 
+  @CacheEvict(cacheNames = CacheNames.USUARIOS_LISTAGEM, allEntries = true)
   public void criar(UsuarioCriacaoRequest request) {
     createUsuario.executar(request);
   }
@@ -90,10 +94,16 @@ public class UsuarioService {
   // READ
   // =========================
 
+  @Cacheable(cacheNames = CacheNames.USUARIOS_LISTAGEM, key = "'todos'")
   public List<UsuarioListarResponse> listarTodos() {
     return readUsuario.listarTodos();
   }
 
+  @Cacheable(
+          cacheNames = CacheNames.USUARIOS_LISTAGEM,
+          key = "@cacheKey.cargo(#cargo)",
+          condition = "#cargo != null && !#cargo.isBlank()"
+  )
   public List<UsuarioListarResponse> listarPorCargo(String cargo) {
     return readUsuario.listarPorCargo(cargo);
   }
@@ -112,6 +122,7 @@ public class UsuarioService {
   // UPDATE
   // =========================
 
+  @CacheEvict(cacheNames = CacheNames.USUARIOS_LISTAGEM, allEntries = true)
   public UsuarioListarResponse atualizarUsuario(
           Long id,
           UsuarioAtualizacaoRequest request
@@ -119,12 +130,14 @@ public class UsuarioService {
     return updateUsuario.executar(request, id);
   }
 
+  @CacheEvict(cacheNames = CacheNames.USUARIOS_LISTAGEM, allEntries = true)
   public UsuarioListarResponse atualizarMeuPerfil(
           UsuarioAtualizarPerfilRequest request
   ) {
     return atualizarMeuPerfil.executar(request);
   }
 
+  @CacheEvict(cacheNames = CacheNames.USUARIOS_LISTAGEM, allEntries = true)
   public UsuarioListarResponse reativarUsuario(Long id) {
     return reativarUsuario.executar(id);
   }
@@ -133,6 +146,7 @@ public class UsuarioService {
   // DELETE
   // =========================
 
+  @CacheEvict(cacheNames = CacheNames.USUARIOS_LISTAGEM, allEntries = true)
   public void deletar(Long id) {
     deleteUsuario.executar(id);
   }

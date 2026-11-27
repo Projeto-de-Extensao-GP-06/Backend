@@ -1,9 +1,11 @@
 package br.com.sgpj.service;
 
+import br.com.sgpj.config.cache.CacheNames;
 import br.com.sgpj.dto.response.FaseProcessoResponse;
 import br.com.sgpj.entity.Processo.FaseProcesso;
 import br.com.sgpj.mapper.FaseProcessoMapper;
 import br.com.sgpj.repository.FaseProcessoRepository;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -18,6 +20,7 @@ public class FaseProcessoService {
         this.faseProcessoRepository = faseProcessoRepository;
     }
 
+    @Cacheable(cacheNames = CacheNames.FASES_PROCESSO, key = "'todas'")
     public List<FaseProcessoResponse> listarFases(){
 
         List<FaseProcesso> fasesEncontradas = faseProcessoRepository.findAll();

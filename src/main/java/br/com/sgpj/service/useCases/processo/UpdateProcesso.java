@@ -1,5 +1,6 @@
 package br.com.sgpj.service.useCases.processo;
 
+import br.com.sgpj.config.cache.CacheNames;
 import br.com.sgpj.dto.request.ProcessoAppUpdateRequest;
 import br.com.sgpj.dto.response.Processos.HistoricoProcessoResponse;
 import br.com.sgpj.dto.response.Processos.ProcessoAppResponse;
@@ -18,6 +19,8 @@ import br.com.sgpj.security.AuthorizationUtil;
 import br.com.sgpj.service.RegistroHistoricoProcesso;
 import br.com.sgpj.service.useCases.cliente.AtualizarStatusClientePorProcessos;
 import jakarta.transaction.Transactional;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -210,6 +213,10 @@ public class UpdateProcesso {
     }
 
     @Transactional
+    @Caching(evict = {
+            @CacheEvict(cacheNames = CacheNames.PROCESSOS_LISTAGEM, allEntries = true),
+            @CacheEvict(cacheNames = CacheNames.SOLICITACOES_LISTAGEM, allEntries = true)
+    })
     public ProcessoAppResponse atualizarDadosDoDataJud(Long id) {
         ProcessoApp processoApp = processoAppRepository.findById(id)
                 .orElseThrow(() -> new ObjetoNaoEncontradoException("Processo não encontrado para o ID: " + id));

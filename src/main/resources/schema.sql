@@ -491,7 +491,8 @@ INSERT INTO fase_processo (nome) VALUES
                                      ('CUPRIMENTO DE SENTENÇA'),
                                      ('PENHORA'),
                                      ('ACORDO'),
-                                     ('SUSPENSO');
+                                     ('SUSPENSO'),
+                                     ('AUDIÊNCIA');
 
 INSERT INTO sigla_tribunal (sigla_tribunal) VALUES
                                                 ('TJAC'),

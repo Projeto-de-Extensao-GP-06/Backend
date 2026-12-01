@@ -187,6 +187,7 @@ public class AceitarSolicitacao {
                                       FaseProcesso fase) {
         if (processo.getPrioridade() == null) processo.setPrioridade(prioridade);
         if (processo.getFaseProcesso() == null) processo.setFaseProcesso(fase);
+        preencher(processo.getParteContraria(), request.parteContraria(), processo::setParteContraria);
         if (processo.getValorCausa() == null && request.value() != null) {
             processo.setValorCausa(request.value().doubleValue());
         }

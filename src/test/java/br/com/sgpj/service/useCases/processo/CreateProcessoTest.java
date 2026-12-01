@@ -176,6 +176,32 @@ class CreateProcessoTest {
         }
 
         @Test
+        @DisplayName("Deve criar processo com parteContraria opcional preenchida e normalizada")
+        void deveCriarProcessoComParteContrariaOpcional() {
+            ProcessoAppCriacaoRequest request = new ProcessoAppCriacaoRequest(
+                    4L, "Descrição", "Obs", 1L, 2L,
+                    null, null, 10000.0, "  Empresa Ré LTDA  "
+            );
+
+            when(prioridadeRepository.findById(1L)).thenReturn(Optional.of(prioridade));
+            when(faseProcessoRepository.findById(2L)).thenReturn(Optional.of(faseProcesso));
+            when(clienteRepository.findById(4L)).thenReturn(Optional.of(cliente));
+            when(processoAppRepository.save(any(ProcessoApp.class))).thenAnswer(inv -> {
+                ProcessoApp p = inv.getArgument(0);
+                p.setId(101L);
+                return p;
+            });
+
+            ProcessoAppCreateResponse response = createProcesso.criarProcesso(request, usuarioAutenticado);
+
+            ArgumentCaptor<ProcessoApp> captor = ArgumentCaptor.forClass(ProcessoApp.class);
+            verify(processoAppRepository).save(captor.capture());
+
+            assertEquals("Empresa Ré LTDA", captor.getValue().getParteContraria());
+            assertEquals("Empresa Ré LTDA", response.parteContraria());
+        }
+
+        @Test
         @DisplayName("Deve lançar TribunalInvalidoException quando código do tribunal no CNJ for inválido")
         void deveLancarExcecaoQuandoCodigoTribunalInvalido() {
             ProcessoAppCriacaoRequest request = new ProcessoAppCriacaoRequest(

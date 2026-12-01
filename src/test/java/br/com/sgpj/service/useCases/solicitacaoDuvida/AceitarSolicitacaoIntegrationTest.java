@@ -236,11 +236,17 @@ class AceitarSolicitacaoIntegrationTest {
         ProcessoApp solicitacao = processoAppRepository.save(criarProcesso(cliente, StatusProcesso.SOLICITACAO));
         ProcessoApp outroProcesso = processoAppRepository.save(criarProcesso(cliente, StatusProcesso.ATIVO));
 
-        aceitarSolicitacao.aceitar(solicitacao.getId(), requestPf("Contato incluído"), usuarioResponsavel);
+        SolicitacaoAceiteRequest reqComParteContraria = new SolicitacaoAceiteRequest(
+                requestPf("Contato incluído").client(),
+                new SolicitacaoAceiteRequest.Process(null, "média", "Inicial", null, null, null, "Banco Exemplo S.A."));
+
+        aceitarSolicitacao.aceitar(solicitacao.getId(), reqComParteContraria, usuarioResponsavel);
 
         Cliente clientePersistido = clienteRepository.findById(cliente.getId()).orElseThrow();
         ProcessoApp solicitacaoPersistida = processoAppRepository.findById(solicitacao.getId()).orElseThrow();
         ProcessoApp outroProcessoPersistido = processoAppRepository.findById(outroProcesso.getId()).orElseThrow();
+
+        assertEquals("Banco Exemplo S.A.", solicitacaoPersistida.getParteContraria());
 
         assertEquals("Cliente preservado", clientePersistido.getNomeRazaoSocial());
         assertEquals(ativo.getId(), clientePersistido.getStatusCliente().getId());

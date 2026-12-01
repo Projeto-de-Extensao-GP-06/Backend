@@ -42,6 +42,22 @@ public record ProcessoAppCriacaoRequest(
         @Positive(message = "O valor da causa deve ser maior que zero")
         @Max(value = 999999999999L, message = "O valor da causa não pode exceder R$ 999.999.999.999,00")
         @Schema(description = "Valor da causa em reais (R$)", example = "2500.00")
-        Double valorCausa
+        Double valorCausa,
+
+        @Size(max = 255, message = "A parte contrária não pode ter mais de 255 caracteres")
+        @Schema(description = "Nome ou razão social da parte contrária (opcional)", example = "Empresa XYZ LTDA")
+        String parteContraria
 ) {
+    public ProcessoAppCriacaoRequest(
+            Long clienteId,
+            String descricaoCaso,
+            String observacao,
+            Long prioridadeId,
+            Long faseProcessoId,
+            LocalDateTime dataAudiencia,
+            String numeroProcesso,
+            Double valorCausa
+    ) {
+        this(clienteId, descricaoCaso, observacao, prioridadeId, faseProcessoId, dataAudiencia, numeroProcesso, valorCausa, null);
+    }
 }

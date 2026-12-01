@@ -57,4 +57,24 @@ class SolicitacaoAceiteRequestTest {
 
         assertFalse(validator.validate(request).isEmpty());
     }
+
+    @Test
+    @DisplayName("Aceita parteContraria opcional até 255 caracteres e rejeita acima de 255")
+    void validaParteContrariaOpcional() {
+        SolicitacaoAceiteRequest valido = new SolicitacaoAceiteRequest(
+                new SolicitacaoAceiteRequest.Client(
+                        "PF", "Maria Silva", null, "maria@example.com", "11999999999",
+                        "52998224725", null, null, "Advogada",
+                        new SolicitacaoAceiteRequest.Address("01001000", "Praça da Sé", "100", null,
+                                "Sé", "São Paulo", "SP"), List.of()),
+                new SolicitacaoAceiteRequest.Process(null, "média", "Inicial", null, null, null, "a".repeat(255)));
+
+        assertTrue(validator.validate(valido).isEmpty());
+
+        SolicitacaoAceiteRequest invalido = new SolicitacaoAceiteRequest(
+                valido.client(),
+                new SolicitacaoAceiteRequest.Process(null, "média", "Inicial", null, null, null, "a".repeat(256)));
+
+        assertFalse(validator.validate(invalido).isEmpty());
+    }
 }

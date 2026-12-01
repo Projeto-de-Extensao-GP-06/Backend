@@ -14,6 +14,7 @@ public record ProcessoAppResponse(
         String usuarioResponsavelNome,
         Long clienteId,
         String clientNomeRazaoSocial,
+        String parteContraria,
         String descricaoCaso,
         String obervacao,
         Prioridade prioridade,

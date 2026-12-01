@@ -52,7 +52,11 @@ public record ProcessoAppUpdateRequest(
         String descricaoAlteracao,
 
         @Schema(description = "Id do usuário responsável pelo processo", example = "1")
-        Long usuarioResponsavelId
+        Long usuarioResponsavelId,
+
+        @Size(max = 255, message = "A parte contrária não pode ter mais de 255 caracteres")
+        @Schema(description = "Nome ou razão social da parte contrária (opcional)", example = "Empresa XYZ LTDA")
+        String parteContraria
 ) {
     public ProcessoAppUpdateRequest(
             String numeroCnj,
@@ -67,6 +71,23 @@ public record ProcessoAppUpdateRequest(
             String justificativa,
             String descricaoAlteracao
     ) {
-        this(numeroCnj, descricaoCaso, observacao, prioridadeId, status, faseProcessoId, dataAudiencia, valorCausa, motivoStatusProcessoId, justificativa, descricaoAlteracao, null);
+        this(numeroCnj, descricaoCaso, observacao, prioridadeId, status, faseProcessoId, dataAudiencia, valorCausa, motivoStatusProcessoId, justificativa, descricaoAlteracao, null, null);
+    }
+
+    public ProcessoAppUpdateRequest(
+            String numeroCnj,
+            String descricaoCaso,
+            String observacao,
+            Long prioridadeId,
+            StatusProcesso status,
+            Long faseProcessoId,
+            LocalDateTime dataAudiencia,
+            Double valorCausa,
+            Integer motivoStatusProcessoId,
+            String justificativa,
+            String descricaoAlteracao,
+            Long usuarioResponsavelId
+    ) {
+        this(numeroCnj, descricaoCaso, observacao, prioridadeId, status, faseProcessoId, dataAudiencia, valorCausa, motivoStatusProcessoId, justificativa, descricaoAlteracao, usuarioResponsavelId, null);
     }
 }

@@ -492,6 +492,25 @@ class AceitarSolicitacaoTest {
         }
 
         @Test
+        @DisplayName("Deve preencher parteContraria opcional ao aceitar solicitação")
+        void devePreencherParteContrariaAoAceitarSolicitacao() {
+            prepararReferencias();
+            when(processoAppRepository.findById(1L)).thenReturn(Optional.of(processoApp));
+            when(statusClienteRepository.findByNomeIgnoreCase(StatusClienteEnum.ATIVO.getNome()))
+                    .thenReturn(Optional.of(statusAtivo));
+
+            SolicitacaoAceiteRequest base = requestPf();
+            SolicitacaoAceiteRequest comParteContraria = new SolicitacaoAceiteRequest(
+                    base.client(),
+                    new SolicitacaoAceiteRequest.Process(null, "média", "Inicial", null, null, null, "  Empresa Ré S.A.  ")
+            );
+
+            aceitarSolicitacao.aceitar(1L, comParteContraria, usuarioResponsavel);
+
+            assertEquals("Empresa Ré S.A.", processoApp.getParteContraria());
+        }
+
+        @Test
         @DisplayName("Deve rejeitar aceite repetido sem persistir alterações")
         void deveRejeitarAceiteRepetido() {
             processoApp.setStatus(StatusProcesso.ATIVO);

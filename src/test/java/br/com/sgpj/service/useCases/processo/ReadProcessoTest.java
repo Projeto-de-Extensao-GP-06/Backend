@@ -128,6 +128,7 @@ class ReadProcessoTest {
 
             assertNotNull(resultado);
             assertEquals(1L, resultado.id());
+            assertEquals("Parte Contrária 1", resultado.parteContraria());
             assertEquals(StatusProcesso.ATIVO, resultado.status());
             verify(processoAppRepository).findById(1L);
             verify(historicoProcessoRepository).findByProcessoApp(processoAtivo);
@@ -222,6 +223,7 @@ class ReadProcessoTest {
         ProcessoApp processo = new ProcessoApp();
         processo.setId(id);
         processo.setCliente(cliente);
+        processo.setParteContraria("Parte Contrária " + id);
         processo.setStatus(status);
         processo.setDescricaoCaso("Caso " + id);
         processo.setPrioridade(new Prioridade(1L, "NORMAL"));

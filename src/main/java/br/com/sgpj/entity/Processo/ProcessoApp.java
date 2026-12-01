@@ -23,6 +23,9 @@ public class ProcessoApp {
     @JoinColumn(nullable = false, name = "cliente_id")
     private Cliente cliente;
 
+    @Column(name = "parte_contraria", length = 255)
+    private String parteContraria;
+
     private String descricaoCaso;
     private String observacao;
 
@@ -125,6 +128,7 @@ public class ProcessoApp {
 
     public String getObservacao() {return observacao;}
     public Cliente getCliente() {return cliente;}
+    public String getParteContraria() {return parteContraria;}
     public String getDescricaoCaso() {return descricaoCaso;}
     public Double getValorCausa() {return valorCausa;}
     public Long getId() {return id;}
@@ -145,6 +149,7 @@ public class ProcessoApp {
 
     public void setObservacao(String observacao) {this.observacao = observacao;}
     public void setCliente(Cliente cliente) {this.cliente = cliente;}
+    public void setParteContraria(String parteContraria) {this.parteContraria = parteContraria;}
     public void setDescricaoCaso(String descricaoCaso) {this.descricaoCaso = descricaoCaso;}
     public void setValorCausa(Double valorCausa) {this.valorCausa = valorCausa;}
     public void setProcessoApi(ProcessoApi processoApi) {this.processoApi = processoApi;}

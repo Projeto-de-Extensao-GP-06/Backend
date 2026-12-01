@@ -45,12 +45,14 @@ class ProcessoAppMapperTest {
                     3L,
                     dataAudiencia,
                     "0000000-00.0000.0.00.0000",
-                    5000.0
+                    5000.0,
+                    "  Empresa Contrária LTDA  "
             );
 
             ProcessoApp entidade = ProcessoAppMapper.toCreateEntity(request);
 
             assertNotNull(entidade);
+            assertEquals("Empresa Contrária LTDA", entidade.getParteContraria());
             assertEquals("Descrição do caso", entidade.getDescricaoCaso());
             assertEquals("Observação", entidade.getObservacao());
             assertEquals(StatusProcesso.ATIVO, entidade.getStatus());
@@ -58,6 +60,18 @@ class ProcessoAppMapperTest {
             assertEquals(5000.0, entidade.getValorCausa());
             assertNotNull(entidade.getDataHoraInicio());
             assertNotNull(entidade.getUltimaAtualizacao());
+        }
+
+        @Test
+        @DisplayName("Deve normalizar parteContraria em branco para null na criação")
+        void deveNormalizarParteContrariaEmBrancoParaNullNaCriacao() {
+            ProcessoAppCriacaoRequest request = new ProcessoAppCriacaoRequest(
+                    1L, "Descrição do caso", null, 2L, 3L, null, null, null, "   "
+            );
+
+            ProcessoApp entidade = ProcessoAppMapper.toCreateEntity(request);
+
+            assertNull(entidade.getParteContraria());
         }
     }
 
@@ -80,12 +94,15 @@ class ProcessoAppMapperTest {
                     7500.0,
                     1,
                     "Justificativa de suspensão",
-                    null
+                    null,
+                    null,
+                    "  João da Silva  "
             );
 
             ProcessoApp entidade = ProcessoAppMapper.toUpdateEntity(request);
 
             assertNotNull(entidade);
+            assertEquals("João da Silva", entidade.getParteContraria());
             assertEquals("Nova descrição", entidade.getDescricaoCaso());
             assertEquals("Nova observação", entidade.getObservacao());
             assertEquals(StatusProcesso.SUSPENSO, entidade.getStatus());
@@ -119,6 +136,7 @@ class ProcessoAppMapperTest {
             assertEquals("Advogado Responsável", response.usuarioResponsavelNome());
             assertEquals(30L, response.clienteId());
             assertEquals("Cliente Teste", response.clientNomeRazaoSocial());
+            assertEquals("Parte Contrária Teste", response.parteContraria());
             assertEquals("Caso teste", response.descricaoCaso());
             assertEquals("Obs teste", response.obervacao());
             assertEquals(StatusProcesso.ENCERRADO, response.status());
@@ -272,6 +290,7 @@ class ProcessoAppMapperTest {
 
             assertNotNull(response);
             assertEquals(10L, response.id());
+            assertEquals("Parte Contrária Teste", response.parteContraria());
             assertEquals(StatusProcesso.ENCERRADO, response.status());
             assertEquals(1, response.motivoStatusId());
             assertEquals("TRANSITO_EM_JULGADO", response.motivoStatusNome());
@@ -302,6 +321,7 @@ class ProcessoAppMapperTest {
         processo.setId(10L);
         processo.setUsuarioResponsavel(usuario);
         processo.setCliente(cliente);
+        processo.setParteContraria("Parte Contrária Teste");
         processo.setDescricaoCaso("Caso teste");
         processo.setObservacao("Obs teste");
         processo.setPrioridade(prioridade);

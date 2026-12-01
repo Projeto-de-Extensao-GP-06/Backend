@@ -79,8 +79,19 @@ public record SolicitacaoAceiteRequest(
             @NotBlank @Size(max = 60) String phase,
             LocalDate hearingDate,
             LocalTime hearingTime,
-            @DecimalMin(value = "0.0", inclusive = false) @Digits(integer = 13, fraction = 2) BigDecimal value
+            @DecimalMin(value = "0.0", inclusive = false) @Digits(integer = 13, fraction = 2) BigDecimal value,
+            @Size(max = 255, message = "A parte contrária não pode ter mais de 255 caracteres") String parteContraria
     ) {
+        public Process(
+                String cnj,
+                String priority,
+                String phase,
+                LocalDate hearingDate,
+                LocalTime hearingTime,
+                BigDecimal value
+        ) {
+            this(cnj, priority, phase, hearingDate, hearingTime, value, null);
+        }
         @AssertTrue(message = "Data e hora da audiência devem ser informadas juntas")
         public boolean isHearingDateTimeComplete() {
             return (hearingDate == null) == (hearingTime == null);

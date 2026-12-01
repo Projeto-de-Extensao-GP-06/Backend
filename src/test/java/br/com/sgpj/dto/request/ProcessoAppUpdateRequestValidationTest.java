@@ -53,4 +53,15 @@ class ProcessoAppUpdateRequestValidationTest {
         assertTrue(violacoes.stream()
                 .anyMatch(v -> v.getPropertyPath().toString().equals("descricaoAlteracao")));
     }
+
+    @Test
+    @DisplayName("Deve rejeitar parteContraria com mais de 255 caracteres")
+    void deveRejeitarParteContrariaAcimaDe255Caracteres() {
+        var req = new ProcessoAppUpdateRequest(
+                null, "Desc", null, 1L, StatusProcesso.ATIVO, 1L, null, null, null, null, null, null, "a".repeat(256));
+        var violacoes = validator.validate(req);
+
+        assertTrue(violacoes.stream()
+                .anyMatch(v -> v.getPropertyPath().toString().equals("parteContraria")));
+    }
 }

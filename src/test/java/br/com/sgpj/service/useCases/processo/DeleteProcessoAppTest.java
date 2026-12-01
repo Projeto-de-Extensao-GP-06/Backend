@@ -50,6 +50,7 @@ class DeleteProcessoAppTest {
         processo = new ProcessoApp();
         processo.setId(1L);
         processo.setCliente(cliente);
+        processo.setParteContraria("Parte Contrária Teste");
     }
 
     @Test

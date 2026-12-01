@@ -1,10 +1,10 @@
 package br.com.sgpj.service;
 
+import br.com.sgpj.config.cache.CacheNames;
 import br.com.sgpj.dto.request.ProcessoAppCriacaoRequest;
 import br.com.sgpj.dto.request.ProcessoAppUpdateRequest;
 import br.com.sgpj.dto.response.Processos.*;
 import br.com.sgpj.entity.Usuario;
-import br.com.sgpj.exception.ObjetoNaoEncontradoException;
 import br.com.sgpj.security.AuthorizationUtil;
 import br.com.sgpj.repository.*;
 import br.com.sgpj.service.useCases.processo.AnexarDocumentoProcesso;
@@ -14,6 +14,9 @@ import br.com.sgpj.service.useCases.processo.DeleteProcessoDocumento;
 import br.com.sgpj.service.useCases.processo.ListarDocumentosProcesso;
 import br.com.sgpj.service.useCases.processo.ReadProcesso;
 import br.com.sgpj.service.useCases.processo.UpdateProcesso;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -57,11 +60,20 @@ public class ProcessoService {
     }
 
     // CREATE OPERATIONS
+    @Caching(evict = {
+            @CacheEvict(cacheNames = CacheNames.PROCESSOS_LISTAGEM, allEntries = true),
+            @CacheEvict(cacheNames = CacheNames.CLIENTES_LISTAGEM, allEntries = true)
+    })
     public ProcessoAppCreateResponse criarProcesso(ProcessoAppCriacaoRequest novoProcesso, Usuario usuarioAutenticado) {
         return createProcesso.criarProcesso(novoProcesso, usuarioAutenticado);
     }
 
     // READ OPERATIONS
+    @Cacheable(
+            cacheNames = CacheNames.PROCESSOS_LISTAGEM,
+            key = "@cacheKey.processos(#pageable, #status, #faseId, #tribunalId, #prioridadeId, #audiencia)",
+            condition = "#query == null || #query.isBlank()"
+    )
     public Page<ProcessoAppMiniResponse> listarProcessos(
             Pageable pageable,
             String query,
@@ -74,6 +86,10 @@ public class ProcessoService {
         return readProcesso.listarProcessos(pageable, query, status, faseId, tribunalId, prioridadeId, audiencia);
     }
 
+    @Cacheable(
+            cacheNames = CacheNames.PROCESSOS_LISTAGEM,
+            key = "@cacheKey.processos(#pageable, null, null, null, null, null)"
+    )
     public Page<ProcessoAppMiniResponse> listarProcessos(Pageable pageable) {
         return readProcesso.listarProcessos(pageable);
     }
@@ -91,11 +107,19 @@ public class ProcessoService {
     }
 
         // UPDATE OPERATIONS
+    @Caching(evict = {
+            @CacheEvict(cacheNames = CacheNames.PROCESSOS_LISTAGEM, allEntries = true),
+            @CacheEvict(cacheNames = CacheNames.CLIENTES_LISTAGEM, allEntries = true)
+    })
     public ProcessoAppUpdateResponse atualizarProcesso(Long id, ProcessoAppUpdateRequest processoAtualizar){
         return updateProcesso.atualizarProcesso(id, processoAtualizar);
     }
 
     // DELETE OPERATIONS
+    @Caching(evict = {
+            @CacheEvict(cacheNames = CacheNames.PROCESSOS_LISTAGEM, allEntries = true),
+            @CacheEvict(cacheNames = CacheNames.CLIENTES_LISTAGEM, allEntries = true)
+    })
     public void deletarProcesso(Long id){
         deleteProcessoApp.deletarProcesso(id);
     }

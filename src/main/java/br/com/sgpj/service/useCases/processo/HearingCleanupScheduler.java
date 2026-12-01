@@ -1,5 +1,6 @@
 package br.com.sgpj.service.useCases.processo;
 
+import br.com.sgpj.config.cache.CacheNames;
 import br.com.sgpj.entity.Processo.ProcessoApp;
 import br.com.sgpj.entity.Processo.StatusProcesso;
 import br.com.sgpj.entity.Usuario;
@@ -10,6 +11,7 @@ import br.com.sgpj.service.RegistroHistoricoProcesso;
 import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -50,11 +52,13 @@ public class HearingCleanupScheduler {
             lockAtMostFor = "PT15M"
     )
     @Transactional
+    @CacheEvict(cacheNames = CacheNames.PROCESSOS_LISTAGEM, allEntries = true)
     public void processarAudienciasPassadas() {
         processarAudienciasPassadas(LocalDateTime.now(ZONE_BRASIL));
     }
 
     @Transactional
+    @CacheEvict(cacheNames = CacheNames.PROCESSOS_LISTAGEM, allEntries = true)
     public void processarAudienciasPassadas(LocalDateTime dataReferencia) {
         List<ProcessoApp> processos = processoAppRepository.buscarAudienciasPassadas(
                 StatusProcesso.ATIVO, dataReferencia);

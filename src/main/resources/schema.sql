@@ -232,6 +232,7 @@ CREATE TABLE processo_dados_aplicacao (
 
                                           usuario_responsavel_id BIGINT,
                                           cliente_id BIGINT NOT NULL,
+                                          parte_contraria VARCHAR(255),
 
                                           descricao_caso TEXT,
                                           observacao TEXT,
@@ -490,7 +491,8 @@ INSERT INTO fase_processo (nome) VALUES
                                      ('CUPRIMENTO DE SENTENÇA'),
                                      ('PENHORA'),
                                      ('ACORDO'),
-                                     ('SUSPENSO');
+                                     ('SUSPENSO'),
+                                     ('AUDIÊNCIA');
 
 INSERT INTO sigla_tribunal (sigla_tribunal) VALUES
                                                 ('TJAC'),
@@ -807,6 +809,7 @@ VALUES (
 INSERT INTO processo_dados_aplicacao (
     usuario_responsavel_id,
     cliente_id,
+    parte_contraria,
     descricao_caso,
     observacao,
     prioridade_id,
@@ -830,6 +833,7 @@ VALUES (
         FROM cliente
         WHERE cpf_cnpj = '12345678901'
     ),
+    'Transportadora Rápida Paulista LTDA',
     'Ação de indenização por danos materiais decorrentes de acidente de trânsito.',
     'Aguardando manifestação da parte ré.',
     (
@@ -891,6 +895,7 @@ VALUES (
 INSERT INTO processo_dados_aplicacao (
     usuario_responsavel_id,
     cliente_id,
+    parte_contraria,
     descricao_caso,
     observacao,
     prioridade_id,
@@ -914,6 +919,7 @@ VALUES (
         FROM cliente
         WHERE cpf_cnpj = '23456789012'
     ),
+    'Operadora Conecte Telecom S.A.',
     'Ação relacionada à falha na prestação de serviço e pedido de indenização.',
     'Documentação inicial recebida.',
     (
@@ -975,6 +981,7 @@ VALUES (
 INSERT INTO processo_dados_aplicacao (
     usuario_responsavel_id,
     cliente_id,
+    parte_contraria,
     descricao_caso,
     observacao,
     prioridade_id,
@@ -998,6 +1005,7 @@ VALUES (
         FROM cliente
         WHERE cpf_cnpj = '12345678000195'
     ),
+    'Comercial Horizonte Varejo LTDA',
     'Ação de cobrança referente a serviços de desenvolvimento de software prestados.',
     'Réu citado e aguardando apresentação de defesa.',
     (
@@ -1141,6 +1149,7 @@ VALUES (
 INSERT INTO processo_dados_aplicacao (
     usuario_responsavel_id,
     cliente_id,
+    parte_contraria,
     descricao_caso,
     observacao,
     prioridade_id,
@@ -1163,6 +1172,7 @@ VALUES (
         FROM cliente
         WHERE cpf_cnpj = '12345678000195'
     ),
+    'Carlos Eduardo Mendes',
     'Execução de título extrajudicial decorrente de contrato empresarial.',
     'Aguardando pagamento voluntário.',
     (

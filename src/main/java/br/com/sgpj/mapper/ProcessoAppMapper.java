@@ -18,6 +18,7 @@ public class ProcessoAppMapper {
     public static ProcessoApp toCreateEntity(ProcessoAppCriacaoRequest processoAppCriacaoRequest) {
 
         ProcessoApp entidade = new ProcessoApp();
+        entidade.setParteContraria(normalizarTextoOpcional(processoAppCriacaoRequest.parteContraria()));
         entidade.setDescricaoCaso(processoAppCriacaoRequest.descricaoCaso());
         entidade.setUltimaAtualizacao(LocalDateTime.now());
         entidade.setDataHoraInicio(LocalDateTime.now());
@@ -33,6 +34,7 @@ public class ProcessoAppMapper {
 
         ProcessoApp entidade = new ProcessoApp();
 
+        entidade.setParteContraria(normalizarTextoOpcional(processoAppUpdateRequest.parteContraria()));
         entidade.setDescricaoCaso(processoAppUpdateRequest.descricaoCaso());
         entidade.setObservacao(processoAppUpdateRequest.observacao());
         entidade.setUltimaAtualizacao(LocalDateTime.now());
@@ -42,6 +44,13 @@ public class ProcessoAppMapper {
         entidade.setJustificativa(processoAppUpdateRequest.justificativa());
 
         return entidade;
+    }
+
+    private static String normalizarTextoOpcional(String valor) {
+        if (valor == null || valor.isBlank()) {
+            return null;
+        }
+        return valor.trim();
     }
 
     public static ProcessoAppCreateResponse toCreateResponse(ProcessoApp processoApp) {
@@ -66,6 +75,7 @@ public class ProcessoAppMapper {
                 processoApp.getUsuarioResponsavel() != null ? processoApp.getUsuarioResponsavel().getNome() : null,
                 processoApp.getCliente() != null ? processoApp.getCliente().getId() : null,
                 processoApp.getCliente() != null ? processoApp.getCliente().getNomeRazaoSocial() : null,
+                processoApp.getParteContraria(),
                 processoApp.getDescricaoCaso(),
                 processoApp.getObservacao(),
                 processoApp.getPrioridade() != null ? processoApp.getPrioridade() : null,
@@ -99,6 +109,7 @@ public class ProcessoAppMapper {
                 processoApp.getUsuarioResponsavel() != null ? processoApp.getUsuarioResponsavel().getNome() : null,
                 processoApp.getCliente() != null ? processoApp.getCliente().getId() : null,
                 processoApp.getCliente() != null ? processoApp.getCliente().getNomeRazaoSocial() : null,
+                processoApp.getParteContraria(),
                 processoApp.getDescricaoCaso(),
                 processoApp.getObservacao(),
                 processoApp.getPrioridade() != null ? processoApp.getPrioridade() : null,
@@ -148,6 +159,7 @@ public class ProcessoAppMapper {
                       processoApp.getUsuarioResponsavel() != null ? processoApp.getUsuarioResponsavel().getNome() : null,
                       processoApp.getCliente() != null ? processoApp.getCliente().getId() : null,
                       processoApp.getCliente() != null ? processoApp.getCliente().getNomeRazaoSocial() : null,
+                      processoApp.getParteContraria(),
                       processoApp.getDescricaoCaso(),
                       processoApp.getObservacao(),
                       processoApp.getPrioridade() != null ? processoApp.getPrioridade() : null,

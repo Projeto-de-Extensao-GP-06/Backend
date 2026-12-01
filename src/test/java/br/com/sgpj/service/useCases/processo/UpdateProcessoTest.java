@@ -679,4 +679,29 @@ class UpdateProcessoTest {
         }
     }
 
+    @Nested
+    @DisplayName("Atualização de Parte Contrária")
+    class AtualizacaoParteContraria {
+
+        @Test
+        @DisplayName("Deve atualizar parteContraria quando informada e permitir limpar quando enviada em branco")
+        void deveAtualizarELimparParteContraria() {
+            prepararMocks();
+
+            ProcessoAppUpdateRequest requestPreenchido = new ProcessoAppUpdateRequest(
+                    null, "Desc", "Obs", 1L, StatusProcesso.ATIVO, 1L, null, 1000.0,
+                    null, null, null, null, "  Banco XYZ S.A.  ");
+            ProcessoAppUpdateResponse responsePreenchido = updateProcesso.atualizarProcesso(1L, requestPreenchido);
+
+            assertEquals("Banco XYZ S.A.", responsePreenchido.parteContraria());
+
+            ProcessoAppUpdateRequest requestLimpar = new ProcessoAppUpdateRequest(
+                    null, "Desc", "Obs", 1L, StatusProcesso.ATIVO, 1L, null, 1000.0,
+                    null, null, null, null, "   ");
+            ProcessoAppUpdateResponse responseLimpar = updateProcesso.atualizarProcesso(1L, requestLimpar);
+
+            assertNull(responseLimpar.parteContraria());
+        }
+    }
+
 }
